@@ -252,18 +252,22 @@
 }
 
 .mood-grayscale-trigger {
-    padding: 0;
-    border: 0;
-    background: none;
+    padding: .125em .5em;
+    border: 1px solid var(--mood-muted);
+    border-radius: .375rem;
+    background: var(--mood-field);
     color: var(--mood-text);
     font: inherit;
-    text-decoration: underline dotted;
-    text-underline-offset: .15em;
+    line-height: 1.25;
     cursor: pointer;
 }
 
 .mood-grayscale-trigger:is(:hover, [aria-pressed="true"]) {
-    text-decoration-style: solid;
+    background: var(--mood-selection);
+}
+
+.mood-grayscale-trigger[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px var(--mood-focus);
 }
 
 .mood-grayscale-overlay {
@@ -278,6 +282,7 @@
     .mood-grayscale-overlay {
         /* The center of the mask covers the viewport while its edges sweep past it. */
         mask-image: linear-gradient(transparent 25%, #000 32%, #000 68%, transparent 75%);
+        mask-position: center;
         mask-repeat: no-repeat;
         mask-size: 100% 400%;
     }

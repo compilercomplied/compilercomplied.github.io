@@ -12,30 +12,39 @@
     const overlay = document.createElement("div");
     overlay.className = "mood-grayscale-overlay";
     overlay.setAttribute("aria-hidden", "true");
-    let animation;
-
-    function clearPreview() {
-        animation.cancel();
-        animation = undefined;
-        overlay.remove();
-        button.setAttribute("aria-pressed", "false");
-    }
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const fullCoverage = { maskPosition: "50% 50%" };
+    let sweep;
 
     button.addEventListener("click", () => {
-        if (animation) {
-            clearPreview();
+        const enabled = button.getAttribute("aria-pressed") === "false";
+        button.setAttribute("aria-pressed", String(enabled));
+
+        if (reducedMotion.matches) {
+            sweep?.cancel();
+            sweep = undefined;
+            if (enabled) document.body.append(overlay);
+            else overlay.remove();
             return;
         }
 
-        button.setAttribute("aria-pressed", "true");
-        document.body.append(overlay);
-        animation = overlay.animate([
-            { maskPosition: "50% 100%", offset: 0 },
-            { maskPosition: "50% 50%", offset: .16 },
-            { maskPosition: "50% 50%", offset: .84 },
-            { maskPosition: "50% 0%", offset: 1 },
-        ], 4000);
-        animation.onfinish = clearPreview;
+        if (sweep) {
+            sweep.reverse();
+            return;
+        }
+
+        if (enabled) document.body.append(overlay);
+        sweep = overlay.animate(enabled
+            ? [{ maskPosition: "50% 100%" }, fullCoverage]
+            : [fullCoverage, { maskPosition: "50% 0%" }],
+        { duration: 640, fill: "both" });
+
+        sweep.onfinish = () => {
+            if (sweep.playState !== "finished") return;
+            if (button.getAttribute("aria-pressed") === "false") overlay.remove();
+            sweep.cancel();
+            sweep = undefined;
+        };
     });
 })();
 
