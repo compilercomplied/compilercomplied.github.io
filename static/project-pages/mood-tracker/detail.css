@@ -183,6 +183,12 @@
     margin-block-end: var(--mood-group);
 }
 
+.mood-concept ul {
+    margin: 0;
+    padding-inline-start: 1.5em;
+    color: var(--mood-muted);
+}
+
 .mood-sky-studies {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));

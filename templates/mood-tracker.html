@@ -32,7 +32,7 @@
             </header>
             <section class="mood-concept" aria-labelledby="mood-concept-title">
                 <h2 id="mood-concept-title">Initial concept</h2>
-                <p>{{ page.extra.initial_concept }}</p>
+                {{ page.extra.initial_concept | markdown | safe }}
                 <div class="mood-sky-studies">
                     <figure>
                         <div class="mood-sky-swatch mood-sky-dawn" aria-hidden="true"></div>
