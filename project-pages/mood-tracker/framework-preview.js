@@ -1,4 +1,23 @@
 (() => {
+    const toggle = document.querySelector(".mood-palette-toggle");
+    const previewDuration = 4000;
+    let resetTimer;
+
+    toggle.addEventListener("click", () => {
+        clearTimeout(resetTimer);
+        const pressed = toggle.getAttribute("aria-pressed") === "false";
+        toggle.setAttribute("aria-pressed", String(pressed));
+        if (pressed) {
+            resetTimer = setTimeout(() => {
+                toggle.setAttribute("aria-pressed", "false");
+            }, previewDuration);
+        }
+    });
+
+    toggle.hidden = false;
+})();
+
+(() => {
     const preview = document.querySelector(".mood-motion-preview");
     const track = preview.querySelector(".mood-motion-track");
     const toggle = preview.querySelector(".mood-motion-mode");

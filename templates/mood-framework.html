@@ -8,8 +8,11 @@
     <div class="mood-framework-body">
         <div class="mood-framework-foundations">
             <div class="mood-framework-group">
-                <h3>Palette</h3>
-                <ul class="mood-framework-moods" role="list">
+                <div class="mood-palette-heading">
+                    <h3>Palette</h3>
+                    <button class="mood-filled-action mood-palette-toggle" type="button" aria-controls="mood-palette" aria-pressed="false" hidden>Grayscale</button>
+                </div>
+                <ul id="mood-palette" class="mood-framework-moods" role="list">
                     <li><span style="--swatch: var(--mood-great)"></span>Great</li>
                     <li><span style="--swatch: var(--mood-good)"></span>Good</li>
                     <li><span style="--swatch: var(--mood-okay)"></span>Okay</li>
