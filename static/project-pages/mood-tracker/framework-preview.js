@@ -1,20 +1,42 @@
 (() => {
-    const toggle = document.querySelector(".mood-palette-toggle");
-    const previewDuration = 4000;
-    let resetTimer;
+    const phrase = document.querySelector("[data-grayscale-preview]");
+    if (!phrase || !CSS.supports("backdrop-filter", "grayscale(1)")) return;
 
-    toggle.addEventListener("click", () => {
-        clearTimeout(resetTimer);
-        const pressed = toggle.getAttribute("aria-pressed") === "false";
-        toggle.setAttribute("aria-pressed", String(pressed));
-        if (pressed) {
-            resetTimer = setTimeout(() => {
-                toggle.setAttribute("aria-pressed", "false");
-            }, previewDuration);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "mood-grayscale-trigger";
+    button.textContent = phrase.textContent;
+    button.setAttribute("aria-pressed", "false");
+    phrase.replaceWith(button);
+
+    const overlay = document.createElement("div");
+    overlay.className = "mood-grayscale-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    let animation;
+
+    function clearPreview() {
+        animation.cancel();
+        animation = undefined;
+        overlay.remove();
+        button.setAttribute("aria-pressed", "false");
+    }
+
+    button.addEventListener("click", () => {
+        if (animation) {
+            clearPreview();
+            return;
         }
-    });
 
-    toggle.hidden = false;
+        button.setAttribute("aria-pressed", "true");
+        document.body.append(overlay);
+        animation = overlay.animate([
+            { maskPosition: "50% 100%", offset: 0 },
+            { maskPosition: "50% 50%", offset: .16 },
+            { maskPosition: "50% 50%", offset: .84 },
+            { maskPosition: "50% 0%", offset: 1 },
+        ], 4000);
+        animation.onfinish = clearPreview;
+    });
 })();
 
 (() => {
