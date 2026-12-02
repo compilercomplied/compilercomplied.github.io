@@ -108,6 +108,8 @@
 }
 
 .mood-demo-row {
+    --check-in-phone-width: 21rem;
+    --memory-phone-width: 23.5rem;
     display: grid;
     align-items: center;
     gap: var(--gap-group);
@@ -124,12 +126,12 @@
 
 @media (min-width: 46rem) {
     .mood-demo-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: calc(2 * var(--mood-group));
+        grid-template-columns: min(45%, var(--check-in-phone-width)) minmax(0, 1fr);
+        column-gap: calc(2 * var(--mood-group) / 5);
     }
 
-    .mood-demo-row > .memory-phone {
-        justify-self: end;
+    .mood-demo-row:has(> .memory-phone) {
+        grid-template-columns: minmax(0, 1fr) min(45%, var(--memory-phone-width));
     }
 }
 
@@ -241,7 +243,7 @@
     gap: var(--gap-tight);
 }
 
-:is(.mood-concept, .mood-framework-description) p {
+:is(.mood-concept, .mood-framework-description, .mood-demo-copy) p {
     max-inline-size: none;
 }
 
@@ -519,7 +521,7 @@
 .mood-phone {
     --mood-phone-radius: 2.5rem;
     --mood-phone-screen-size: 36.375rem;
-    inline-size: min(100%, 21rem);
+    inline-size: min(100%, var(--check-in-phone-width));
     margin: 0;
     padding: .5rem;
     border: 1px solid #716d78;
@@ -571,7 +573,7 @@
 
 .memory-phone {
     --mood-phone-screen-size: 42rem;
-    inline-size: min(100%, 23.5rem);
+    inline-size: min(100%, var(--memory-phone-width));
 }
 
 .memory-phone iframe {

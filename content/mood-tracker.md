@@ -25,11 +25,11 @@ framework_intro = [
     "Motion and haptics were an important part of the conventions. I used Andrea diSessa’s concept of [phenomenological primitives (p-prims)](https://interfaces.com/blog/2010/10/what-is-a-p-prim/) to communicate clearly relationships between the elements and the interactions the user has with the app. I validated this by following Apple's Human INterface Guidelines and Google's material design, staying close to shapes, acceleration patterns and transformations that feel modern, clean and aligned with the user's operative system.",
 ]
 check_in_description = [
-    "Check-in was designed to be easy to use and playful. Motion connects choosing a mood, adding an optional note, and saving the entry so the steps feel like one interaction. Each transition is brief enough to keep attention on the check-in itself.",
-    "This screen set the direction for the rest of Mood Tracker. It established how much information to show at once, how the controls should look and respond, and how the app could give people room to reflect even in a brief interaction.",
+    "Check-in screen set the direction for the rest of the app. It established how much information to show at once, how the controls should look and respond, and how the app could give people room to reflect even in a brief interaction.",
+    "The button is vibrant and slightly off center to match the user finger. The movement and position of the moods are also aligned to be ergonomic. Motion takes the primary role here, so backward actions can be easily understood.",
 ]
 journal_description = [
-    "The Journal brings relevant entries from the past back into view. Full-text search helps people find notes by what they wrote, and activity filters let them narrow the list to the entries they want to revisit.",
-    "A small unread dot on “On this day” signals that a memory is available. The prompt stays in the Journal, where people can choose to open it or keep browsing at their own pace.",
+    "The journal brings relevant entries from the past back into view. The goal was to empower the user journey instead of having the app driving it.",
+    "The page features one of the functionalities that surface relevant information automatically. On here, a non-intrusive reminder of the same day in past years appears.",
 ]
 +++

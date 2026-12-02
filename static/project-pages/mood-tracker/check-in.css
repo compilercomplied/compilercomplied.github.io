@@ -4,7 +4,7 @@
 }
 
 .check-in-demo-fallback img {
-    inline-size: min(100%, 21rem);
+    inline-size: min(100%, var(--check-in-phone-width));
     display: block;
     block-size: auto;
     border-radius: var(--mood-radius);
